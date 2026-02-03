@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For my baby, Shrii 💖🐰</title>
+<style>
+/* ===== GENERAL ===== */
+body {
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    font-family: 'Comic Sans MS', cursive;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ffd6e8, #ffeaf4);
+    animation: bgShift 10s infinite alternate;
+}
+
+/* background animation */
+@keyframes bgShift {
+    0% {background: linear-gradient(135deg, #ffd6e8, #ffeaf4);}
+    50% {background: linear-gradient(135deg, #ffe0f5, #ffc0dd);}
+    100% {background: linear-gradient(135deg, #ffd6e8, #ffeaf4);}
+}
+
+.page {
+    display: none;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 20px;
+    transition: 0.5s;
+}
+
+.active { display: flex; }
+
+h1 { color: #ff4d88; text-shadow: 1px 1px 2px #fff; }
+
+button {
+    padding: 15px 25px;
+    font-size: 18px;
+    border-radius: 30px;
+    border: none;
+    margin: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+button:hover { transform: scale(1.1); }
+
+.yesBtn { background-color: #ff4d88; color: white; }
+.hugBtn { background-color: #ff85a2; color: white; }
+.letterBtn { background-color: #ff6699; color: white; }
+.noBtn { background-color: #999; color: white; position: absolute; }
+
+#scoreBoard {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    background: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    color: #ff4d88;
+    box-shadow: 0 0 10px #ff4d88;
+}
+
+#popup {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    width: 80%;
+    max-width: 320px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    text-align: left;
+}
+
+/* ===== HEARTS & RABBITS ===== */
+.heart, .rabbit {
+    position: absolute;
+    font-size: 22px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% {transform: translateY(100vh); opacity: 1;}
+    100% {transform: translateY(-10vh); opacity: 0;}
+}
+
+/* ===== MEMORIES ===== */
+.memories img {
+    width: 120px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+.memories img:hover { transform: scale(1.2); box-shadow: 0 0 10px #ff4d88; }
+</style>
+</head>
+
+<body>
+<div id="scoreBoard">Girlfriend Happiness: 0 💖</div>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+    <h1>Ayyy cutieeee… Haa aap hii 🙂‍↔️</h1>
+    <p>Ek bohot important question haiii…</p>
+    <button onclick="nextPage()">Continue</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+    <h1>Babyyyyee, will you be my Valentine? 💖</h1>
+    <button class="yesBtn" onclick="yesClicked()">YES OF COURSE 😌💘</button>
+    <button class="noBtn" id="noBtn">Nahii tohh 🙄</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+    <h1>YAYYYY 💖</h1>
+    <p>Haa chalo pata tha haa hi bologe 🙂‍↔️💋</p>
+    <p>Abb you are officially my Valentine 💘</p>
+    <button class="hugBtn" onclick="sendHug()">Send Hug 🤗</button>
+    <button class="letterBtn" onclick="openLetter()">Open Love Letter 💌</button>
+    <button class="letterBtn" onclick="openMemories()">See Our Memories 📸</button>
+    <div id="hugMessage"></div>
+</div>
+
+<!-- PAGE 4 MEMORIES -->
+<div id="page4" class="page">
+    <h1>Our Cute Memories 📸💖</h1>
+    <p>Proof that you're already stuck with me 😌</p>
+    <div class="memories" style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">
+        <img src="photo1.jpeg">
+        <img src="photo2.jpeg">
+        <img src="photo3.jpeg">
+    </div>
+    <p style="margin-top:15px;">More memories loading for lifetime… 💞</p>
+</div>
+
+<!-- LOVE LETTER POPUP -->
+<div id="popup">
+    <h3>💌 My Sweetheart, my Babye, Shriiiii🐰</h3>
+    <p>My loveee cutieee, I loveee youuueue bohot zada mera bacchaaaaa! 😘🐰💖  
+     mera cutieieieiei happyyy valentine+happyy 6 month cutieeeeee🐰💓
+     UMAHHHHHHHHHHHHHHH!!!!!!!!!.😘😘😘😘
+    I am so lucky to have you, my babyee💘✨</p>
+    <button onclick="closeLetter()">Close</button>
+</div>
+
+<script>
+let score = 0;
+function updateScore(points){
+    score += points;
+    document.getElementById("scoreBoard").innerHTML =
+        "Girlfriend Happiness: " + score + " 💖";
+}
+
+/* ===== PAGE NAVIGATION ===== */
+function nextPage(){ page1.classList.remove("active"); page2.classList.add("active"); }
+function yesClicked(){ page2.classList.remove("active"); page3.classList.add("active"); confetti(); rabbitRain(); updateScore(50);}
+function sendHug(){ hugMessage.innerHTML = "🤗 Virtual hug delivered to Shriiii 💖"; createHeart(); createRabbit(); updateScore(25);}
+function openLetter(){ popup.style.display = "block"; createHeart(); createRabbit(); updateScore(25);}
+function closeLetter(){ popup.style.display = "none";}
+function openMemories(){ page3.classList.remove("active"); page4.classList.add("active"); updateScore(25);}
+
+/* ===== NO BUTTON ===== */
+const noBtn = document.getElementById("noBtn");
+function moveButton(){
+    const x = Math.random()*(window.innerWidth-100);
+    const y = Math.random()*(window.innerHeight-50);
+    noBtn.style.left = x + "px"; noBtn.style.top = y + "px";
+}
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("touchstart", moveButton);
+
+/* ===== HEARTS + CONFETTI ===== */
+function confetti(){
+    for(let i=0;i<35;i++){
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = ["💖","💕","💗","💓"][Math.floor(Math.random()*4)];
+        heart.style.left = Math.random()*100+"vw";
+        heart.style.animationDuration = (Math.random()*3+3)+"s";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),6000);
+    }
+}
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = ["💖","💕","💗","💓"][Math.floor(Math.random()*4)];
+    heart.style.left = (window.innerWidth/2 + (Math.random()*100-50)) + "px";
+    heart.style.top = (window.innerHeight/2 + (Math.random()*100-50)) + "px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),3000);
+}
+
+/* ===== RABBITS ===== */
+function createRabbit(){
+    const rabbit = document.createElement("div");
+    rabbit.classList.add("rabbit");
+    rabbit.innerHTML = "🐰";
+    rabbit.style.left = (Math.random()*window.innerWidth) + "px";
+    rabbit.style.top = (Math.random()*window.innerHeight) + "px";
+    rabbit.style.fontSize = (15+Math.random()*20) + "px";
+    document.body.appendChild(rabbit);
+    setTimeout(()=>rabbit.remove(),5000);
+}
+
+function rabbitRain(){
+    for(let i=0;i<30;i++){
+        createRabbit();
+    }
+}
+</script>
+</body>
+</html>
